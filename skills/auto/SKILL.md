@@ -16,7 +16,7 @@ Work through the project's open issues without waiting for input between them.
 
 **Issues for later.** Skip every issue marked `not-now`, as `${CLAUDE_PLUGIN_ROOT}/skills/find-issues/SKILL.md` defines it. Never mark or unmark one yourself.
 
-**Loop.** Pick the highest-impact open issue you can finish without a developer decision. Treat it as a goal if it needs several tasks, otherwise as one task, and follow `${CLAUDE_PLUGIN_ROOT}/skills/task/SKILL.md` for each task. Before picking the next, write one or two lines on what changed in your picture of the project: a new decision goes in `docs/decisions.md` (the notes folder in non-invasive mode), a corrected assumption in the final report. Long runs are where the picture drifts.
+**Loop.** Pick the highest-impact open issue you can finish without a developer decision. Treat it as a goal if it needs several tasks, otherwise as one task, and follow `${CLAUDE_PLUGIN_ROOT}/skills/task/SKILL.md` for each task. That file is read from disk, so its placeholders are not filled in: the git level is **${user_config.git_level}**, writing tests is **${user_config.write_tests}**, pause staging is **${user_config.pause_staging}**, non-invasive mode is **${user_config.non_invasive}**, the subagents setting is **${user_config.subagents}**, and its task is the one at hand. Before picking the next, write one or two lines on what changed in your picture of the project: a new decision goes in `docs/decisions.md` (the notes folder in non-invasive mode), a corrected assumption in the final report. Long runs are where the picture drifts.
 
 **Stop when any of these is true:**
 
