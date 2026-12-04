@@ -114,52 +114,62 @@ export const register: Register = (on, options) => {
       }
     }
 
+    // A graphical surface draws a Button taller than a line of text, so wrapped rows need room
+    // between them; on the terminal a row is one line and the same gap would be a blank one.
+    const rowGap = e.surface === 'terminal' ? 0 : ('md' as const)
+
     return (
-      <Box flexDirection="column">
+      <Box flexDirection="column" rowGap={rowGap}>
+        {/* Two groups: where the row is too narrow for both, the work modes drop to a line of their own. */}
         <Box
           flexDirection="row"
           alignItems="center"
           flexWrap="wrap"
-          gap={1}
+          justifyContent="space-between"
+          columnGap="md"
+          rowGap={rowGap}
           width={e.surface === 'terminal' ? e.props.bodyColumns : undefined}
         >
-          <Text dimColor>git</Text>
-          {gitLevels.map((level) => (
+          <Box flexDirection="row" alignItems="center" flexWrap="wrap" columnGap="sm" rowGap={rowGap}>
+            <Text dimColor>git</Text>
+            {gitLevels.map((level) => (
+              <Button
+                key={`git-${level}`}
+                label={level}
+                {...(level === current.git_level
+                  ? { variant: 'primary' as const }
+                  : { plain: true as const, dimColor: true })}
+                onPress={() => setControl({ field: 'git_level', value: level })}
+              />
+            ))}
             <Button
-              key={`git-${level}`}
-              label={level}
-              {...(level === current.git_level
-                ? { variant: 'primary' as const }
-                : { plain: true as const, dimColor: true })}
-              onPress={() => setControl({ field: 'git_level', value: level })}
+              key="pause-staging"
+              label={current.pause_staging ? 'staging paused' : 'pause staging'}
+              {...(current.pause_staging ? { variant: 'primary' as const } : { plain: true as const, dimColor: true })}
+              onPress={() => setControl({ field: 'pause_staging', value: !current.pause_staging })}
             />
-          ))}
-          <Button
-            key="pause-staging"
-            label={current.pause_staging ? 'staging paused' : 'pause staging'}
-            {...(current.pause_staging ? { variant: 'primary' as const } : { plain: true as const, dimColor: true })}
-            onPress={() => setControl({ field: 'pause_staging', value: !current.pause_staging })}
-          />
-          <Button
-            key="write-tests"
-            label={current.write_tests ? 'tests on' : 'tests off'}
-            {...(current.write_tests ? { variant: 'primary' as const } : { plain: true as const, dimColor: true })}
-            onPress={() => setControl({ field: 'write_tests', value: !current.write_tests })}
-          />
-          <Box flexGrow={1} />
-          <Button key="find-issues" plain label="Find issues" onPress={() => runCommand({ command: 'ts-pro:find-issues' })} />
-          <Button key="review" plain label="Review" onPress={() => runCommand({ command: 'ts-pro:review' })} />
-          <Button key="auto" plain label="Auto" onPress={() => runCommand({ command: 'ts-pro:auto' })} />
-          <Button
-            key="more"
-            plain
-            dimColor
-            label={isOpen ? 'Less' : 'More'}
-            onPress={() => update($, isMoreOpen, (wasOpen) => !wasOpen)}
-          />
+            <Button
+              key="write-tests"
+              label={current.write_tests ? 'tests on' : 'tests off'}
+              {...(current.write_tests ? { variant: 'primary' as const } : { plain: true as const, dimColor: true })}
+              onPress={() => setControl({ field: 'write_tests', value: !current.write_tests })}
+            />
+          </Box>
+          <Box flexDirection="row" alignItems="center" flexWrap="wrap" columnGap="sm" rowGap={rowGap}>
+            <Button key="find-issues" plain label="Find issues" onPress={() => runCommand({ command: 'ts-pro:find-issues' })} />
+            <Button key="review" plain label="Review" onPress={() => runCommand({ command: 'ts-pro:review' })} />
+            <Button key="auto" plain label="Auto" onPress={() => runCommand({ command: 'ts-pro:auto' })} />
+            <Button
+              key="more"
+              plain
+              dimColor
+              label={isOpen ? 'Less' : 'More'}
+              onPress={() => update($, isMoreOpen, (wasOpen) => !wasOpen)}
+            />
+          </Box>
         </Box>
         {isOpen && (
-          <Box flexDirection="row" alignItems="center" flexWrap="wrap" gap={1}>
+          <Box flexDirection="row" alignItems="center" flexWrap="wrap" columnGap="sm" rowGap={rowGap}>
             <Text dimColor>more</Text>
             <Button
               key="subagents"
