@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { PluginOptions, Register } from 'claude-code'
+import type { EngineInterface, PluginOptions, Register } from 'claude-code'
 
 import { gitLevels, isGitLevel } from '../scripts/git-gate.ts'
 import type { Controls } from '../types'
@@ -56,6 +56,20 @@ const describeControls = ({ controls }: { controls: Controls }) =>
     `- Non-invasive mode: ${controls.non_invasive ? nonInvasiveAdvice : 'off.'}`,
   ].join('\n')
 
+// The controls reach Claude as a note appended to the conversation, not as a system prompt
+// section: an organization's policy plugin (cc-plugin-sec-default) sends prompt.compose past
+// a person's plugins, and a section could not follow a press mid-thread anyway. A note is sent
+// only when its text differs from the last one, so a reload does not repeat it.
+const lastSent = atom({ plugin: 'ts-pro', key: 'lastSent' } as const, '')
+
+async function sendControls($: EngineInterface, controls: Controls) {
+  const text = describeControls({ controls })
+  if (text === (await read($, lastSent))) return
+  const sent = await $.session.append({ message: { type: 'user', content: [{ type: 'text', text }] } })
+  if (sent.deny !== undefined) return $.ui.toast(`ts-pro: the controls could not be sent to Claude: ${sent.deny}`)
+  await update($, lastSent, () => text)
+}
+
 export const register: Register = (on, options) => {
   const configured = readControls({ options })
   const controls = atom({ plugin: 'ts-pro', key: 'controls' } as const, configured)
@@ -64,13 +78,18 @@ export const register: Register = (on, options) => {
   // Runs again after a reload, which is how a change made in /config reaches the band.
   on('session.start', async ($, e, next) => {
     await update($, controls, () => configured)
-    return next(e)
+    const started = await next(e)
+    await sendControls($, configured)
+    return started
   })
 
-  on('prompt.compose', async ($, e, next) => {
-    const composed = await next(e)
-    const text = describeControls({ controls: await read($, controls) })
-    return { sections: [...composed.sections, { id: 'ts-pro:controls', text, scope: 'session' }] }
+  // A compaction summarises the note away, so it is sent again behind the summary.
+  on('session.compact', async ($, e, next) => {
+    const result = await next(e)
+    if (e.agentId !== undefined || result.skip !== undefined) return result
+    await update($, lastSent, () => '')
+    await sendControls($, await read($, controls))
+    return result
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
@@ -85,6 +104,7 @@ export const register: Register = (on, options) => {
       const result = await $.config.set({ key: `ts-pro.${field}`, value })
       if (result.deny !== undefined) return $.ui.toast(`ts-pro: ${result.deny}`)
       await update($, controls, (latest) => ({ ...latest, [field]: value }))
+      await sendControls($, await read($, controls))
     }
 
     const toggleNonInvasive = async () => {

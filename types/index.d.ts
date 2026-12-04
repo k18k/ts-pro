@@ -13,6 +13,6 @@ export type Controls = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'ts-pro': { controls: Controls; isMoreOpen: boolean }
+    'ts-pro': { controls: Controls; isMoreOpen: boolean; lastSent: string }
   }
 }

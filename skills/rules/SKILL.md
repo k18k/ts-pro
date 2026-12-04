@@ -1,6 +1,6 @@
 ---
 name: rules
-description: The ts-pro rules for writing, changing and reviewing TypeScript. The plugin already puts these rules in context at session start and after compaction, so load this skill only when they are not in context, for example inside a subagent that writes or reviews TypeScript.
+description: The ts-pro rules for writing, changing and reviewing TypeScript. At session start and after compaction the plugin tells Claude to read these rules from a file it renders, so load this skill only when they are not in context, for example inside a subagent that writes or reviews TypeScript.
 ---
 
 # ts-pro rules

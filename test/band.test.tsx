@@ -62,3 +62,25 @@ test('the band is not drawn when it is switched off', { options: { band: false }
   expect(await ui.find({ key: 'git-commit' })).toBeUndefined()
   await ui.unmount()
 })
+
+test('the controls reach Claude as a note at start and after a press, not twice', async ($, on) => {
+  const notes: string[] = []
+  on('config.set', (_, e) => ({ value: e.value }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.append', (_, e, next) => {
+    const [block] = e.message.content
+    if (block?.type === 'text') notes.push(block.text)
+    return next(e)
+  })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  expect(notes.length).toBe(1)
+  expect(notes[0]).toContain('- Git level: changes.')
+
+  const ui = await $.ui.mount({ ...band, surface: 'terminal' })
+  await ui.press({ key: 'git-commit' })
+  expect(notes.length).toBe(2)
+  expect(notes[1]).toContain('- Git level: commit.')
+  await ui.unmount()
+})
