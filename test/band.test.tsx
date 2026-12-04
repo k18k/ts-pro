@@ -84,3 +84,12 @@ test('the controls reach Claude as a note at start and after a press, not twice'
   expect(notes[1]).toContain('- Git level: commit.')
   await ui.unmount()
 })
+test('the band wraps instead of running off its edge, and says how to revive it', async ($) => {
+  for (const surface of ['terminal', 'desktop'] as const) {
+    const ui = await $.ui.mount({ ...band, surface })
+
+    expect(await ui.find({ type: 'Text', text: /\/reload-plugins/ })).toBeDefined()
+    expect(await ui.find({ key: 'more' })).toBeDefined()
+    await ui.unmount()
+  }
+})

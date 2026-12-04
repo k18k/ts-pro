@@ -119,6 +119,7 @@ export const register: Register = (on, options) => {
         <Box
           flexDirection="row"
           alignItems="center"
+          flexWrap="wrap"
           gap={1}
           width={e.surface === 'terminal' ? e.props.bodyColumns : undefined}
         >
@@ -158,7 +159,7 @@ export const register: Register = (on, options) => {
           />
         </Box>
         {isOpen && (
-          <Box flexDirection="row" alignItems="center" gap={1}>
+          <Box flexDirection="row" alignItems="center" flexWrap="wrap" gap={1}>
             <Text dimColor>more</Text>
             <Button
               key="subagents"
@@ -181,6 +182,7 @@ export const register: Register = (on, options) => {
             />
           </Box>
         )}
+        <Text dimColor>Buttons not responding? Run /reload-plugins</Text>
         {below}
       </Box>
     )
