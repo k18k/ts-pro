@@ -9,7 +9,9 @@ const band = {
     isWorking: false,
     maxRows: 10,
     bodyColumns: 120,
+    isCollapsed: false,
     scroll: { offset: 0, bodyRows: 10 },
+    view: {},
   },
 } as const
 
@@ -69,7 +71,7 @@ test('the controls reach Claude as a note at start and after a press, not twice'
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.append', (_, e, next) => {
     const [block] = e.message.content
-    if (block?.type === 'text') notes.push(block.text)
+    if (block?.type === 'text' && typeof block.text === 'string') notes.push(block.text)
     return next(e)
   })
 

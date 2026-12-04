@@ -9,8 +9,8 @@
   "license": "MIT",
   "keywords": ["typescript", "nodejs", "zod", "code-review", "technical-debt", "security", "git", "hooks"],
   "icon": "./.claude-plugin/icon.png",
-  "hooks": "./hooks/band.json",
   "types": "./types/index.d.ts",
+  "network": { "hosts": ["api.github.com", "github.com"] },
   "userConfig": {
     "band": {
       "type": "boolean",

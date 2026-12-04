@@ -17,7 +17,7 @@ ts-pro needs no other plugin: the native Node.js baseline ships with it. The hoo
 
 **Rules in context, cheaply.** A `SessionStart` hook renders the rules (about 2,000 words, including a working style: correct first, then the smallest change, with a small blast radius) to `~/.claude/ts-pro/rules/` and tells Claude to read that whole file before it touches code, when a session starts and again after compaction, so they are not summarised away. The rules go through a file because hook output reaching the context is cut to a short preview. Longer material loads only when needed: the verdicts on 72 "hacky" patterns, the adapter pattern and the native Node.js dos and don'ts are separate reference files.
 
-**Controls** sit in a band above the prompt: the git level, pause staging, writing tests as buttons, plus Find issues, Review and Auto. **More** opens a second row with non-invasive mode, disadvising subagents and the issue source. A press takes effect at once and Claude is told the new value in a note appended to the conversation (not a system prompt section, which an organization's policy plugin may pass by). The band needs a Claude Code build with plugin UI modules; the "Band above the prompt" setting in `/config` turns it off and on. The same settings are in `/config`:
+**Controls** sit in a band above the prompt: the git level, pause staging, writing tests as buttons, plus Find issues, Review and Auto. **More** opens a second row with non-invasive mode, disadvising subagents and the issue source. A press takes effect at once and Claude is told the new value in a note appended to the conversation (not a system prompt section, which an organization's policy plugin may pass by). The band needs Claude Code 2.1.287 or later; if its buttons stop responding, run `/reload-plugins`. The "Band above the prompt" setting in `/config` turns it off and on. The same settings are in `/config`:
 
 | Setting | Values | Effect |
 | --- | --- | --- |
@@ -60,7 +60,10 @@ The rules have one home, `skills/rules/SKILL.md`; the session hook renders that 
 ```bash
 pnpm install         # @types/node and typescript, for the type check only
 pnpm test            # node:test with coverage: the scripts (test/*.spec.ts)
-pnpm check
+pnpm check           # the scripts
+pnpm check:band      # the band, against the types Claude Code writes (see below)
 claude plugin test .  # the band (test/*.test.tsx), run by Claude Code's own test runner
 claude plugin validate .
 ```
+
+The band is a Claude Code mod: `hooks/band.tsx`, named under `modules` in `hooks/hooks.json`, with its state contract in `types/index.d.ts`. It needs Claude Code 2.1.287 or later. `claude --plugin-dir .` loads it from this folder and reloads it on save; that load also writes the API's types to `.claude-plugin/types/`, which `pnpm check:band` needs.

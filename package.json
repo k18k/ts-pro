@@ -7,6 +7,7 @@
   "engines": { "node": ">=26" },
   "scripts": {
     "check": "tsc --noEmit",
+    "check:band": "tsc -p tsconfig.band.json",
     "test": "node --test --experimental-test-coverage"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, PluginOptions, Register } from 'claude-code'
 
-import { gitLevels, isGitLevel } from '../scripts/git-gate.ts'
+import { gitLevels, isGitLevel } from '../scripts/git-gate'
 import type { Controls } from '../types'
 
 const subagentModes = ['off', 'ts-pro', 'all'] as const satisfies readonly Controls['subagents'][]
@@ -90,7 +90,7 @@ export const register: Register = (on, options) => {
     await update($, lastSent, () => '')
     await sendControls($, await read($, controls))
     return result
-  })
+  }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const current = await read($, controls)
