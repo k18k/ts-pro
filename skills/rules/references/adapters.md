@@ -13,11 +13,11 @@ The developer's own reference implementation is the katrix server: https://githu
 The in-memory adapter defines the contract, so the contract has one definition. Other adapters end with `satisfies ReturnType<typeof createMemoryUsersStorage>`.
 
 ```ts
-// users/user.z.ts
-export const userSchema = z.object({ id: z.string(), email: z.string() })
-export type User = z.infer<typeof userSchema>
-export const newUserSchema = userSchema.omit({ id: true })
-export type NewUser = z.infer<typeof newUserSchema>
+// users/user.k.ts
+export const userSchema = k.s.object({ id: k.s.string(), email: k.s.string() })
+export type User = KOutput<typeof userSchema>
+export const newUserSchema = userSchema.omit(['id'])
+export type NewUser = KOutput<typeof newUserSchema>
 
 // users/users-storage.memory.ts
 export const createMemoryUsersStorage = () => {
