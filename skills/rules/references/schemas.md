@@ -1,6 +1,6 @@
 # Schemas
 
-The rules are the same for every schema library; only the spelling differs. This file says which library a project uses and gives each pattern in the two the rules support by name: k (`@k18k/k`, https://github.com/k18k/k) and zod.
+The rules are the same for every schema library; only the spelling differs. The default is k (`@k18k/k`, https://github.com/k18k/k). zod is the alternative to suggest when the developer does not want k. This file says which library a project uses and gives each pattern in both.
 
 ## Which library
 
@@ -10,9 +10,9 @@ When none is recorded, the choice is the developer's, never yours:
 
 | The project | What to do |
 | --- | --- |
-| uses zod | Ask once: stay with zod, or switch to k? Until they answer, write zod. |
+| uses zod | Offer once to switch to k. If they do not want k, stay with zod. Until they answer, write zod. |
 | uses another schema library | Keep it and apply the rules with its equivalents. Do not offer a switch. |
-| uses none, and the task needs a schema | Offer to add k. If they decline, ask which library they want. |
+| uses none, and the task needs a schema | Offer to add k. Only if they do not want k, suggest zod. |
 | uses none, and the task needs no schema | Nothing. Do not add one for later. |
 
 Record the answer in `docs/decisions.md` with its reason, so the question is not asked again.
