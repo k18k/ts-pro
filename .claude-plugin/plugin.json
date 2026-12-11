@@ -7,7 +7,7 @@
   "homepage": "https://github.com/k18k/ts-pro#readme",
   "repository": "https://github.com/k18k/ts-pro",
   "license": "MIT",
-  "keywords": ["typescript", "nodejs", "zod", "code-review", "technical-debt", "security", "git", "hooks"],
+  "keywords": ["typescript", "nodejs", "schema-validation", "code-review", "technical-debt", "security", "git", "hooks"],
   "icon": "./.claude-plugin/icon.png",
   "types": "./types/index.d.ts",
   "network": { "hosts": ["api.github.com", "github.com"] },

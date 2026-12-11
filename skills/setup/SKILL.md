@@ -13,7 +13,7 @@ Non-invasive mode is **${user_config.non_invasive}**. When `true`, `docs/structu
    - What is the product itself, and what around it should be replaceable?
    - For each replaceable part (storage, mail, queue), how wide should support go?
    - Which existing dependencies are deliberate?
-   - Which schema library? Read `${CLAUDE_PLUGIN_ROOT}/skills/rules/references/schemas.md` and ask the question it gives for this project: stay or switch when the project has one, add k or not when it has none.
+   - Which schema library? Read `${CLAUDE_PLUGIN_ROOT}/skills/rules/references/schemas.md` and ask the question it gives for this project. k is what you offer; zod is only the suggestion for a developer who does not want k.
 3. **Baseline.** Read `${CLAUDE_PLUGIN_ROOT}/skills/rules/references/native-node.md` and compare `package.json` and `tsconfig.json` with its baseline files. Report each difference. Change nothing unless asked: an existing project's setup is not yours to rewrite.
 4. **Linter and formatter.** If the project has neither, recommend Oxc for both and offer to add it; check the current Oxc documentation for the package names and configuration instead of relying on memory. If the project already uses ESLint, leave it.
 5. **Issue source.** Issue source is **${user_config.issue_source}**. For `folder`, create `${user_config.issues_folder}` if it is missing. For `github`, check that `gh` is installed and authenticated. For `session`, create nothing.
