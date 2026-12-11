@@ -4,7 +4,7 @@ The developer's verdict on 72 patterns, by name. Code is shown only where the na
 
 ## Banned: never write it
 
-- **Types:** double cast (`as unknown as X`); `@ts-ignore` and `@ts-expect-error`; casting `JSON.parse` output; `Object.keys(obj) as (keyof typeof obj)[]`; `Record<string, any>` bags; `{} as User` filled in later; trusted by convention, a parsed value passed on as an unbranded primitive or `z.input` (brand the schema and pass `z.output`).
+- **Types:** double cast (`as unknown as X`); `@ts-ignore` and `@ts-expect-error`; casting `JSON.parse` output; `Object.keys(obj) as (keyof typeof obj)[]`; `Record<string, any>` bags; `{} as User` filled in later; trusted by convention, a parsed value passed on as an unbranded primitive or the schema's input type (brand the schema and pass its output type).
 - **Control flow:** `setTimeout(fn, 0)` or any tick skipping; retry in a loop until it works; boolean flag parameters; async callbacks in `forEach` (unawaited promises); `.catch(() => null)`.
 - **Values:** `JSON.parse(JSON.stringify(obj))`; meaning packed into a string and read by position (`id.split('_')[1]`); regex that parses HTML, JSON or a URL; loose equality, including `== null`; `delete obj.field` (use `const { password, ...rest } = user`); `rows[0].id` without checking; relying on object key order; hand date arithmetic (use `Temporal`).
 - **State and structure:** globals on `globalThis`; patching built-ins or library objects; mutating an argument in a function that looks read-only; a copied block with one line changed; commented-out code; `console.*` in application code (log through the logger); `process.env` read in many files; `let` assigned in branches where one expression would do.

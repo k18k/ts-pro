@@ -22,9 +22,10 @@ Violations that were already there are not findings. A changed line that copies 
 - Would adding a field tomorrow force an edit here? If so, say where the cascade breaks.
 - Conventions: names, `is`/`assert` prefixes, return types, annotations, a parameter the call does not explain, untargeted updates, an error without a code from the closed set, `let`, file kind, folders by feature.
 - Anything on the banned or last-resort lists. A last-resort pattern without `// ts-pro-exception: <reason>` is a finding; with it, list it under Exceptions.
-- A parsed value trusted by convention: a function that is not exported, takes `z.input<typeof s>` or a bare primitive, and is only called with values from `s.parse` or `s.safeParse`. Fix: brand `s` and take `z.output<typeof s>`. Not a finding when the value is parsed and used in the same function, or when the schema's output is an object shape.
+- A parsed value trusted by convention: a function that is not exported, takes the input type of a schema `s` or a bare primitive, and is only called with values from `s.parse` or `s.safeParse`. Fix: brand `s` and take its output type. Not a finding when the value is parsed and used in the same function, or when the schema's output is an object shape.
 - A weakened control: does the diff remove or loosen a check, guard, policy or validation (auth middleware, TLS verification, CORS, RLS, a schema)? A finding unless the developer asked for it.
 - New dependencies: does the runtime or the project already cover it, and is it in `docs/decisions.md`?
+- The schema library: a diff that adds one, or replaces the project's with another, is a finding unless `docs/decisions.md` records that choice.
 - Tests: do they pin intended behaviour? Was an assertion weakened, a test skipped or a snapshot regenerated to get to green?
 - Readability: can each new function and type be understood at first glance?
 
